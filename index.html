@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acélütés Kft. – Webáruház</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#f0f0f0; }
+header { background:#111; color:white; padding:25px; text-align:center; }
+header img { max-height:80px; display:block; margin:0 auto 10px auto; }
+nav { background:#222; padding:10px; text-align:center; }
+nav a { color:white; margin:0 12px; text-decoration:none; }
+.container { width:92%; max-width:1200px; margin:auto; }
+.section { background:white; padding:20px; margin:15px 0; border-radius:12px; }
+
+/* --- Itt állítod a 2 soros elrendezést --- */
+.products { 
+  display:grid; 
+  grid-template-columns: repeat(3, 1fr);   /* 3 oszlop = 2 sorban lesz a 6 termék */
+  gap:15px; 
+}
+
+.card { border:1px solid #ccc; padding:12px; border-radius:10px; text-align:center; }
+.card img { width:100%; height:160px; object-fit:cover; border-radius:8px; }
+.button { background:#b71c1c; color:white; padding:8px 10px; border:none; cursor:pointer; border-radius:6px; }
+#cart { background:white; padding:15px; border-radius:10px; }
+</style>
+</head>
+<body>
+
+<header>
+<!-- IDE RAKHATOD BE A LOGÓT -->
+<img src="logo.png" alt="Acélütés Kft. logó">
+<h1>Acélütés Kft. – Kalapács Webáruház</h1>
+<p>Professzionális kalapácsok közvetlenül a gyártótól</p>
+</header>
+
+<nav>
+<a href="#termekek">Termékek</a>
+<a href="#kosar">Kosár</a>
+<a href="#kapcsolat">Kapcsolat</a>
+</nav>
+
+<div class="container">
+
+<div class="section" id="termekek">
+<h2>Termékeink</h2>
+<div class="products">
+
+<div class="card">
+<img src="lakatos.jpg" alt="Lakatos kalapács">
+<h3>Lakatos kalapács</h3>
+<p>Edzett acél fej, ergonomikus nyél</p>
+<p><strong>Ár: 4 990 Ft</strong></p>
+<button class="button" onclick="addToCart('Lakatos kalapács', 4990)">Kosárba</button>
+</div>
+
+<div class="card">
+<img src="acs.jpg" alt="Ács kalapács">
+<h3>Ács kalapács</h3>
+<p>Szögkihúzóval, faipari munkákhoz</p>
+<p><strong>Ár: 6 200 Ft</strong></p>
+<button class="button" onclick="addToCart('Ács kalapács', 6200)">Kosárba</button>
+</div>
+
+<div class="card">
+<img src="gumi.jpg" alt="Gumifejű kalapács">
+<h3>Gumifejű kalapács</h3>
+<p>Kíméletes szerelési munkákhoz</p>
+<p><strong>Ár: 3 800 Ft</strong></p>
+<button class="button" onclick="addToCart('Gumifejű kalapács', 3800)">Kosárba</button>
+</div>
+
+<div class="card">
+<img src="ipari.jpg" alt="Ipari kalapács">
+<h3>Ipari kalapács</h3>
+<p>Nagy ütésállóságú professzionális eszköz</p>
+<p><strong>Ár: 7 450 Ft</strong></p>
+<button class="button" onclick="addToCart('Ipari kalapács', 7450)">Kosárba</button>
+</div>
+
+<div class="card">
+<img src="bonto.jpg" alt="Bontókalapács">
+<h3>Bontókalapács</h3>
+<p>Bontási és nehéz fizikai munkákhoz</p>
+<p><strong>Ár: 8 900 Ft</strong></p>
+<button class="button" onclick="addToCart('Bontókalapács', 8900)">Kosárba</button>
+</div>
+
+<div class="card">
+<img src="thor.jfif" alt="Thor kalapács">
+<h3>Thor kalapács – Prémium</h3>
+<p>Kiemelt ütőerő, legendás kivitel</p>
+<p><strong>Ár: 9 990 Ft</strong></p>
+<button class="button" onclick="addToCart('Thor kalapács', 9990)">Kosárba</button>
+</div>
+
+</div>
+</div>
+
+<div class="section" id="kosar">
+<h2>Bevásárlókosár</h2>
+<div id="cart"></div>
+<p><strong>Végösszeg: <span id="total">0</span> Ft</strong></p>
+<button class="button" onclick="checkout()">Megrendelés</button>
+</div>
+
+<div class="section" id="kapcsolat">
+<h2>Kapcsolat</h2>
+<p>Email: rendeles@acelutes.hu</p>
+<p>Telefon: +36 30 123 4567</p>
+</div>
+
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+ cart.push({name, price});
+ renderCart();
+}
+
+function renderCart() {
+ const div = document.getElementById('cart');
+ div.innerHTML = '';
+ let total = 0;
+
+ cart.forEach((item, i) => {
+   total += item.price;
+   div.innerHTML += i+1 + '. ' + item.name + ' – ' + item.price + ' Ft<br>';
+ });
+
+ document.getElementById('total').innerText = total;
+}
+
+function checkout() {
+ if(cart.length === 0) {
+   alert('A kosár üres!');
+   return;
+ }
+ alert('Megrendelés elküldve!');
+ cart = [];
+ renderCart();
+}
+</script>
+
+</body>
+</html>
